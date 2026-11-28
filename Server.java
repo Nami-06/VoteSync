@@ -18,19 +18,30 @@ public class Server {
 
             // 1. Receive voter ID and age from client
             String id = in.readLine();
-            int age = Integer.parseInt(in.readLine());
+            String ageText = in.readLine();
 
             // 2. Check the voter in voters.txt (format: id,name,age)
-            String name = findVoter(id);
+            String[] voter = findVoter(id);                    // {name, age} or null
 
-            if (name == null) {
+            int age = -1;
+            try {
+                age = Integer.parseInt(ageText.trim());
+            } catch (NumberFormatException e) {
+                // age stays -1 (not a number)
+            }
+
+            if (age < 0) {
+                out.println("NOT ELIGIBLE: Age must be a number.");
+            } else if (voter == null) {
                 out.println("NOT ELIGIBLE: Voter ID " + id + " not found in voter list.");
+            } else if (age != Integer.parseInt(voter[1])) {
+                out.println("NOT ELIGIBLE: Age does not match the voter list for ID " + id + ".");
             } else if (age < 18) {
-                out.println("NOT ELIGIBLE: " + name + ", you must be 18 or above to vote.");
+                out.println("NOT ELIGIBLE: " + voter[0] + ", you must be 18 or above to vote.");
             } else if (alreadyVoted(id)) {
-                out.println("NOT ELIGIBLE: " + name + ", you have already voted.");
+                out.println("NOT ELIGIBLE: " + voter[0] + ", you have already voted.");
             } else {
-                out.println("ELIGIBLE: Welcome " + name + "! You can vote.");
+                out.println("ELIGIBLE: Welcome " + voter[0] + "! You can vote.");
 
                 // 3. Receive the vote and save it in votes.txt
                 String candidate = in.readLine();
@@ -45,15 +56,15 @@ public class Server {
         }
     }
 
-    // Look for the voter ID in voters.txt, return name or null
-    static String findVoter(String id) throws IOException {
+    // Look for the voter ID in voters.txt, return {name, age} or null
+    static String[] findVoter(String id) throws IOException {
         BufferedReader br = new BufferedReader(new FileReader("voters.txt"));
         String line;
         while ((line = br.readLine()) != null) {
             String[] p = line.split(",");
             if (p[0].trim().equals(id.trim())) {
                 br.close();
-                return p[1].trim();
+                return new String[] { p[1].trim(), p[2].trim() };
             }
         }
         br.close();

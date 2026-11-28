@@ -17,9 +17,9 @@ The **client** sends a voter's ID and age to the **server**. The server checks t
 ## How it works
 
 1. The client sends the Voter ID and age to the server.
-2. The server looks up the ID in `voters.txt` and replies with one of:
-   - `ELIGIBLE`: the ID is registered, the age is 18 or above, and the voter has not voted yet
-   - `NOT ELIGIBLE`: the ID is not found, the age is under 18, or the voter has already voted
+2. The server looks up the ID in `voters.txt` and checks the age against the age stored for that voter. It replies with one of:
+   - `ELIGIBLE`: the ID is registered, the age matches the voter list, the age is 18 or above, and the voter has not voted yet
+   - `NOT ELIGIBLE`: the age is not a number, the ID is not found, the age does not match the voter list, the age is under 18, or the voter has already voted
 3. If the voter is eligible, the client asks for a candidate name and the server saves the vote in `votes.txt`.
 
 ## Requirements
@@ -67,10 +67,13 @@ Enter candidate name: Alpha
 Vote recorded for Alpha. Thank you!
 ```
 
-Running the client again with ID `101` gives:
+Other replies:
 
 ```
-NOT ELIGIBLE: Rahul, you have already voted.
+NOT ELIGIBLE: Rahul, you have already voted.                      (ID 101 again)
+NOT ELIGIBLE: Age does not match the voter list for ID 102.       (ID 102, age 15)
+NOT ELIGIBLE: Voter ID 999 not found in voter list.               (ID 999)
+NOT ELIGIBLE: Ankit, you must be 18 or above to vote.             (ID 103, age 17)
 ```
 
 ## Notes
