@@ -2,5 +2,5 @@
 102,Priya,19
 103,Ankit,17
 104,Sneha,25
-105,Karan,18
+105,Reeta,18
 106,Meena,16

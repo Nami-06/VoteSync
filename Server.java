@@ -16,7 +16,7 @@ public class Server {
             BufferedReader in = new BufferedReader(new InputStreamReader(client.getInputStream()));
             PrintWriter out = new PrintWriter(client.getOutputStream(), true);
 
-            // 1. Receive voter ID and age from client
+            // 1. Receive registration ID and age from client
             String id = in.readLine();
             String ageText = in.readLine();
 
@@ -33,9 +33,9 @@ public class Server {
             if (age < 0) {
                 out.println("NOT ELIGIBLE: Age must be a number.");
             } else if (voter == null) {
-                out.println("NOT ELIGIBLE: Voter ID " + id + " not found in voter list.");
+                out.println("NOT ELIGIBLE: Registration ID " + id + " not found in the register.");
             } else if (age != Integer.parseInt(voter[1])) {
-                out.println("NOT ELIGIBLE: Age does not match the voter list for ID " + id + ".");
+                out.println("NOT ELIGIBLE: Age does not match the register for ID " + id + ".");
             } else if (age < 18) {
                 out.println("NOT ELIGIBLE: " + voter[0] + ", you must be 18 or above to vote.");
             } else if (alreadyVoted(id)) {
@@ -56,7 +56,7 @@ public class Server {
         }
     }
 
-    // Look for the voter ID in voters.txt, return {name, age} or null
+    // Look for the registration ID in voters.txt, return {name, age} or null
     static String[] findVoter(String id) throws IOException {
         BufferedReader br = new BufferedReader(new FileReader("voters.txt"));
         String line;

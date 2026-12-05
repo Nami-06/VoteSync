@@ -12,7 +12,7 @@ public class Client {
         BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
         PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
 
-        System.out.print("Enter Voter ID: ");
+        System.out.print("Enter Registration ID: ");
         String id = sc.nextLine();
         System.out.print("Enter Age: ");
         String age = sc.nextLine();
